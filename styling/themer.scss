@@ -10,7 +10,8 @@ $light-colors: (
   "teal": lighten(#17bebb, 20%),
   "green": #06D6a0,
   "pink": #FBCAEF,
-  "white": #f3f6ff, // slight amount of blue/green to match the primary colour
+  "grey": #6c7888,
+  "white": #fbfcff, // full blue, bit less green and red to match the primary colour
 );
 
 $dark-colors: (
@@ -27,19 +28,24 @@ $colors: map-merge($light-colors, $dark-colors);
 
 $primary: theme-color("ubcblue");
 $secondary: theme-color("ubclblue");
-$tertiary: theme-color("orange");
-$font-family-sans-serif: 'Red Hat Display', sans-serif;
-$presentation-heading-font: 'Gilda Display', serif;
+$tertiary: theme-color("claret");
+$font-family-sans-serif: 'Red Hat Display', 'Source Sans Pro', sans-serif;
+$presentation-heading-font: 'EB Garamond', serif;
 // $presentation-font-size-root: 40px;
 $body-bg: theme-color("white");
 $body-color: theme-color("black"); // darker version of primary
 $presentation-heading-color: lighten($primary, 10%);
 $presentation-font-size-root: 36px;
 
-$link-color: lighten($primary, 10%);
+$link-color: theme-color("claret"); // lighten($primary, 10%);
+$text-muted: theme-color("claret");
 
 
 /*-- scss:rules --*/
+.monotype {
+  font-family: $font-family-monospace;
+}
+
 
 
 @each $name, $color in $colors {
@@ -60,6 +66,11 @@ $link-color: lighten($primary, 10%);
   }
 }
 
+.reveal .slide figure>figcaption {
+  color: theme-color("grey");
+}
+
+
 @each $name, $color in $dark-colors {
   .reveal .slides section .fragment.hl-#{$name} {
     &.visible { color: $body-bg; }
@@ -71,6 +82,7 @@ $link-color: lighten($primary, 10%);
 .primary {color: $primary;}
 .secondary {color: $secondary;}
 .tertiary {color: $tertiary;}
+.grey {color: theme-color("grey");}
 
 
 .inverse {
@@ -88,12 +100,31 @@ $link-color: lighten($primary, 10%);
 }
 
 .box-text {
+  color: theme-color("black");
   font-size: 1.2em;
   background-color: $body-bg;
   border: 5px;
   border-style: solid;
   border-color: theme-color("claret");
   padding: 3em;
+}
+
+.cover-box-black {
+  color: theme-color("black");
+  background-color: $body-bg;
+  padding: 1em;
+}
+
+.cover-box-secondary {
+  color: theme-color("ubclblue");
+  background-color: $body-bg;
+  padding: 0 10em 0 0;
+}
+
+.cover-box-tertiary {
+  color: theme-color("orange");
+  background-color: $body-bg;
+  padding: 1em;
 }
 
 
